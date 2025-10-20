@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ username }}'s Bucket List</title>
+    <!-- Link the external CSS file -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='bucket.css') }}">
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="header">
+            <h1>Welcome, {{ username }}! 📝</h1>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+        </div>
+
+        <!-- Add New Item Form -->
+        <div class="add-form-card">
+            <h3>Add a New Dream</h3>
+            <form method="POST" action="{{ url_for('add_item') }}" class="add-form-flex">
+                <input type="text" placeholder="e.g., Hike the Grand Canyon" name="description" required>
+                <button type="submit" class="btn add-btn">Add Item</button>
+            </form>
+        </div>
+
+        <!-- Bucket List Items -->
+        <div class="list-section">
+            <h2>My Goals</h2>
+            {% if items %}
+                <ul class="bucket-list">
+                    {% for item in items %}
+                        <li class="list-item {% if item.completed %}completed{% endif %}">
+                            <span class="item-description">{{ item.description }}</span>
+                            <div>
+                                {% if not item.completed %}
+                                    <a href="{{ url_for('complete_item', item_id=item.id) }}" class="action-link">Mark as Done! ⭐</a>
+                                {% else %}
+                                    <span class="completed-status">Achieved! ✅</span>
+                                {% endif %}
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>You haven't added any items yet. Start dreaming!</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

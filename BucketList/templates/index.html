@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bucket List App - Welcome</title>
+    <!-- Link the external CSS file -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='bucket.css') }}">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="card">
+            <h1>My Bucket List App</h1>
+
+            {% if error %}
+                <p class="error">{{ error }}</p>
+            {% endif %}
+
+            <!-- Login Form -->
+            <h2>Login</h2>
+            <form method="POST" action="{{ url_for('login') }}">
+                <div class="form-group">
+                    <label for="username"><b>Username</b></label>
+                    <input type="text" placeholder="Enter Username" name="username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password"><b>Password</b></label>
+                    <input type="password" placeholder="Enter Password" name="password" required>
+                </div>
+
+                <button type="submit" class="btn">Login</button>
+            </form>
+
+            <hr class="separator">
+
+            <!-- Registration Form -->
+            <h2>Register</h2>
+            <form method="POST" action="{{ url_for('register') }}">
+                <div class="form-group">
+                    <label for="new_username"><b>New Username</b></label>
+                    <input type="text" placeholder="Choose Username" name="new_username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="new_password"><b>New Password</b></label>
+                    <input type="password" placeholder="Choose Password" name="new_password" required>
+                </div>
+
+                <button type="submit" class="btn">Register</button>
+            </form>
+
+        </div>
+    </div>
+</body>
+</html>
